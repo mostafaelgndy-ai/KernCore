@@ -102,7 +102,7 @@ const en: Translations = {
   heroTag3: 'E-Commerce',
   heroTag4: 'Real Estate',
   heroMoreIndustries: 'More Industries',
-  heroBrowseProjects: 'Browse all projects →',
+  heroBrowseProjects: 'Browse all projects ',
   heroCardBanking: 'Banking',
   heroCardFintech: 'FinTech',
   heroCardRetail: 'Retail',
@@ -159,7 +159,7 @@ const en: Translations = {
   storyCard3Tag: 'Cybersecurity · Enterprise',
   readMore: 'Read case study →',
 
-  footerCopyright: '© 2024 KernCore. All rights reserved.',
+  footerCopyright: '© 2026 KernCore. All rights reserved.',
   footerPrivacy: 'Privacy Policy',
   footerTerms: 'Terms of Use',
 }
@@ -239,7 +239,7 @@ const ar: Translations = {
   storyCard3Tag: 'الأمن السيبراني · المؤسسات',
   readMore: 'اقرأ دراسة الحالة ←',
 
-  footerCopyright: '© 2024 كيرنكور. جميع الحقوق محفوظة.',
+  footerCopyright: '© 2026 كيرنكور. جميع الحقوق محفوظة.',
   footerPrivacy: 'سياسة الخصوصية',
   footerTerms: 'شروط الاستخدام',
 }

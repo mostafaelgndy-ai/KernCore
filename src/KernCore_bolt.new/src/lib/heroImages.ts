@@ -14,11 +14,15 @@
  * @returns Array of public URL paths (e.g. `/hero/banking.webp`) sorted
  *          alphabetically.
  */
-export function getHeroImagePaths(): string[] {
-  const modules = import.meta.glob<string>('/hero/*.webp', {
+export function getHeroImagePaths(): unknown[] {
+  const modules = import.meta.glob("../assets/hero/*.webp", {
     eager: true,
-    query: 'url',
-  })
-  console.log(modules)
-  return Object.keys(modules).sort()
+    import: "default",
+  });
+
+  console.log("modules:", modules);
+  console.log("keys:", Object.keys(modules));
+  
+  Object.values(modules).forEach(v => console.log(v));
+  return Object.values(modules).sort();
 }

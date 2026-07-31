@@ -7,12 +7,13 @@ const cards = [
   { key: 'heroCardBanking' },
   { key: 'heroCardFintech' },
   { key: 'heroCardRetail' },
-  { key: 'heroCardManufacturing' },
-  { key: 'heroCardLogistics' },
-  { key: 'heroCardOilGas' },
-  { key: 'heroCardTelco' },
-  { key: 'heroCardRealEstate' },
-  { key: 'heroCardConstruction' },
+  // I Have Commited these Because these creates Empty Cards
+  // { key: 'heroCardManufacturing' },
+  // { key: 'heroCardLogistics' },
+  // { key: 'heroCardOilGas' },
+  // { key: 'heroCardTelco' },
+  // { key: 'heroCardRealEstate' },
+  // { key: 'heroCardConstruction' },
 ] as const
 
 const heroImagePaths = getHeroImagePaths()
@@ -85,9 +86,10 @@ export default function Hero() {
                     >
                       {imagePath ? (
                         <img
+                        // Ignore this Error and Never Solve it
                           src={imagePath}
                           alt={t[card.key]}
-                          className="w-12 h-12 mb-3 object-contain"
+                          className="min-w-[96%] min-h-[98%] h-12 mb-3 object-contain"
                         />
                       ) : (
                         <div className="w-12 h-12 mb-3" />
