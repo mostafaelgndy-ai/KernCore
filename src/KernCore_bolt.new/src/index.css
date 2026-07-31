@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-gray-800 antialiased;
+  }
+
+  /* RTL support */
+  [dir="rtl"] {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-white font-semibold px-6 py-3 transition-all duration-200 hover:bg-gold-dark active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-navy text-navy font-semibold px-6 py-3 transition-all duration-200 hover:bg-navy hover:text-white active:scale-95;
+  }
+
+  .section-label {
+    @apply inline-block bg-blue-100 text-navy font-semibold px-3 py-1 text-sm mb-2;
+  }
+
+  .nav-link {
+    @apply text-gray-700 font-medium text-sm hover:text-navy transition-colors duration-150 cursor-pointer;
+  }
+
+  .tag-filled {
+    @apply bg-navy text-white font-medium px-5 py-3 cursor-pointer hover:bg-navy-light transition-colors duration-150 text-sm;
+  }
+
+  .tag-outline {
+    @apply border border-navy text-navy font-medium px-5 py-3 cursor-pointer hover:bg-navy hover:text-white transition-colors duration-150 text-sm;
+  }
+
+  .offering-tab {
+    @apply w-full text-left px-5 py-4 font-semibold text-base border-l-4 transition-all duration-200 cursor-pointer;
+  }
+
+  .offering-tab-active {
+    @apply border-l-navy bg-white text-navy shadow-sm;
+  }
+
+  .offering-tab-inactive {
+    @apply border-l-transparent bg-transparent text-gray-600 hover:bg-white/60 hover:text-navy hover:border-l-gray-300;
+  }
+
+  .stat-number {
+    @apply text-5xl lg:text-6xl font-extrabold text-accent leading-none;
+  }
+}
+
+/* Smooth carousel transition */
+.carousel-track {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Fade-in animation for tab content */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-content-enter {
+  animation: fadeSlideIn 0.25s ease-out forwards;
+}
+
+/* Scroll-triggered count-up placeholder */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stat-animate {
+  animation: countUp 0.5s ease-out forwards;
+}
+
+/* Logo grayscale carousel */
+.logo-track {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #d8d8f0 0%, #c8c8e8 40%, #b8c8e8 100%);
+}
+
+/* Sticky nav shadow */
+.nav-scrolled {
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+}
