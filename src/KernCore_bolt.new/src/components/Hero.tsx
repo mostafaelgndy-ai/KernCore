@@ -1,20 +1,23 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowRight as ArrowEn, ArrowLeft as ArrowAr } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
+import { getHeroImagePaths } from '../lib/heroImages'
 
 const cards = [
-  { key: 'heroCardBanking', icon: '🏦' },
-  { key: 'heroCardFintech', icon: '💳' },
-  { key: 'heroCardRetail', icon: '🛒' },
-  { key: 'heroCardManufacturing', icon: '🏭' },
-  { key: 'heroCardLogistics', icon: '🚚' },
-  { key: 'heroCardOilGas', icon: '⛽' },
-  { key: 'heroCardTelco', icon: '📡' },
-  { key: 'heroCardRealEstate', icon: '🏠' },
-  { key: 'heroCardConstruction', icon: '🏗️' },
+  { key: 'heroCardBanking' },
+  { key: 'heroCardFintech' },
+  { key: 'heroCardRetail' },
+  { key: 'heroCardManufacturing' },
+  { key: 'heroCardLogistics' },
+  { key: 'heroCardOilGas' },
+  { key: 'heroCardTelco' },
+  { key: 'heroCardRealEstate' },
+  { key: 'heroCardConstruction' },
 ] as const
 
-const VISIBLE = 4
+const heroImagePaths = getHeroImagePaths()
+
+const VISIBLE = 1
 
 export default function Hero() {
   const { t, dir } = useLanguage()
@@ -67,23 +70,34 @@ export default function Hero() {
           <div className="relative">
             <div className="overflow-hidden">
               <div
-                className="carousel-track flex gap-4"
+                className="carousel-track flex gap-4 min-h-[400px]"
                 style={{
                   transform: `translateX(${dir === 'rtl' ? '' : '-'}${offset * (100 / VISIBLE)}%)`,
                 }}
               >
-                {cards.map((card) => (
-                  <div
-                    key={card.key}
-                    className="shrink-0 bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-center text-center"
-                    style={{ width: `calc(${100 / VISIBLE}% - 12px)` }}
-                  >
-                    <span className="text-4xl mb-3">{card.icon}</span>
-                    <span className="font-semibold text-navy text-sm">
-                      {t[card.key]}
-                    </span>
-                  </div>
-                ))}
+                {cards.map((card, index) => {
+                  const imagePath = heroImagePaths[index]
+                  return (
+                    <div
+                      key={card.key}
+                      className="shrink-0 bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-center text-center"
+                      style={{ width: `calc(${100 / VISIBLE}% - 12px)` }}
+                    >
+                      {imagePath ? (
+                        <img
+                          src={imagePath}
+                          alt={t[card.key]}
+                          className="w-12 h-12 mb-3 object-contain"
+                        />
+                      ) : (
+                        <div className="w-12 h-12 mb-3" />
+                      )}
+                      <span className="font-semibold text-navy text-sm">
+                        {t[card.key]}
+                      </span>
+                    </div>
+                  )
+                })}
               </div>
             </div>
 
