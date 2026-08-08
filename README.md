@@ -1,8 +1,5 @@
 # KernCore
-This website was Created by the Website Development TEAM on KernCore Company.
+This website was Created by the Website Development TEAM on KernCore Company. ( Mostafa Elgondy )
 
 ## Stack:
-FrnotEnd Only: HTML Vanilla, JavaScript, Tailwindcss, Vite.
-
-### Main RULE:
-No Backend.
+FrnotEnd Only: React

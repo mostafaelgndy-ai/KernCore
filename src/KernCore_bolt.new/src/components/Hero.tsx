@@ -1,12 +1,17 @@
-import { useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowRight as ArrowEn, ArrowLeft as ArrowAr } from 'lucide-react'
-import { useLanguage } from '../context/LanguageContext'
-import { getHeroImagePaths } from '../lib/heroImages'
+import { useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowRight as ArrowEn,
+  ArrowLeft as ArrowAr,
+} from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import { getHeroImagePaths } from "../lib/heroImages";
 
 const cards = [
-  { key: 'heroCardBanking' },
-  { key: 'heroCardFintech' },
-  { key: 'heroCardRetail' },
+  { key: "heroCardBanking" },
+  { key: "heroCardFintech" },
+  { key: "heroCardRetail" },
   // I Have Commited these Because these creates Empty Cards
   // { key: 'heroCardManufacturing' },
   // { key: 'heroCardLogistics' },
@@ -14,23 +19,23 @@ const cards = [
   // { key: 'heroCardTelco' },
   // { key: 'heroCardRealEstate' },
   // { key: 'heroCardConstruction' },
-] as const
+] as const;
 
-const heroImagePaths = getHeroImagePaths()
+const heroImagePaths = getHeroImagePaths();
 
-const VISIBLE = 1
+const VISIBLE = 1;
 
 export default function Hero() {
-  const { t, dir } = useLanguage()
-  const [offset, setOffset] = useState(0)
+  const { t, dir } = useLanguage();
+  const [offset, setOffset] = useState(0);
 
-  const maxOffset = Math.max(0, cards.length - VISIBLE)
-  const PrevIcon = dir === 'rtl' ? ArrowRight : ArrowLeft
-  const NextIcon = dir === 'rtl' ? ArrowLeft : ArrowRight
-  const BrowseIcon = dir === 'rtl' ? ArrowAr : ArrowEn
+  const maxOffset = Math.max(0, cards.length - VISIBLE);
+  const PrevIcon = dir === "rtl" ? ArrowRight : ArrowLeft;
+  const NextIcon = dir === "rtl" ? ArrowLeft : ArrowRight;
+  const BrowseIcon = dir === "rtl" ? ArrowAr : ArrowEn;
 
-  const prev = () => setOffset((o) => (o <= 0 ? maxOffset : o - 1))
-  const next = () => setOffset((o) => (o >= maxOffset ? 0 : o + 1))
+  const prev = () => setOffset((o) => (o <= 0 ? maxOffset : o - 1));
+  const next = () => setOffset((o) => (o >= maxOffset ? 0 : o + 1));
 
   return (
     <section className="hero-gradient pt-32 md:pt-40 pb-16 md:pb-24 relative overflow-hidden">
@@ -40,9 +45,12 @@ export default function Hero() {
         viewBox="0 0 1440 120"
         fill="none"
         preserveAspectRatio="none"
-        style={{ height: '80px' }}
+        style={{ height: "80px" }}
       >
-        <path d="M0,60 C320,120 720,0 1440,60 L1440,120 L0,120 Z" fill="white" />
+        <path
+          d="M0,60 C320,120 720,0 1440,60 L1440,120 L0,120 Z"
+          fill="white"
+        />
       </svg>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -57,14 +65,23 @@ export default function Hero() {
             </p>
 
             {/* Industry pills */}
-            <div className="flex flex-wrap gap-3 mb-5">
-              {[t.heroTag1, t.heroTag2, t.heroTag3, t.heroTag4].map((tag) => (
-                <span key={tag} className="tag-filled">
-                  {tag}
-                </span>
-              ))}
+            <div className="space-y-3 mb-5">
+              <div className="flex flex-wrap gap-3">
+                <span className="tag-filled">{t.heroTag1}</span>
+                <span className="tag-filled">{t.heroTag3}</span>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <span className="tag-filled">{t.heroTag2}</span>
+                <span className="tag-filled">{t.heroTag4}</span>
+              </div>
+
+              <div>
+                <button className="btn-outline text-sm">
+                  {t.heroMoreIndustries}
+                </button>
+              </div>
             </div>
-            <button className="btn-outline text-sm">{t.heroMoreIndustries}</button>
           </div>
 
           {/* Right column — card carousel */}
@@ -73,11 +90,11 @@ export default function Hero() {
               <div
                 className="carousel-track flex gap-4 min-h-[400px]"
                 style={{
-                  transform: `translateX(${dir === 'rtl' ? '' : '-'}${offset * (100 / VISIBLE)}%)`,
+                  transform: `translateX(${dir === "rtl" ? "" : "-"}${offset * (100 / VISIBLE)}%)`,
                 }}
               >
                 {cards.map((card, index) => {
-                  const imagePath = heroImagePaths[index]
+                  const imagePath = heroImagePaths[index];
                   return (
                     <div
                       key={card.key}
@@ -86,7 +103,7 @@ export default function Hero() {
                     >
                       {imagePath ? (
                         <img
-                        // Ignore this Error and Never Solve it
+                          // Ignore this Error and Never Solve it
                           src={imagePath}
                           alt={t[card.key]}
                           className="min-w-[96%] min-h-[98%] h-12 mb-3 object-contain"
@@ -98,7 +115,7 @@ export default function Hero() {
                         {t[card.key]}
                       </span>
                     </div>
-                  )
+                  );
                 })}
               </div>
             </div>
@@ -121,7 +138,10 @@ export default function Hero() {
               </button>
             </div>
 
-            <a href="#stories" className="inline-flex items-center gap-1 text-navy font-semibold mt-4 hover:text-accent transition-colors">
+            <a
+              href="#stories"
+              className="inline-flex items-center gap-1 text-navy font-semibold mt-4 hover:text-accent transition-colors"
+            >
               {t.heroBrowseProjects}
               <BrowseIcon size={16} />
             </a>
@@ -129,5 +149,5 @@ export default function Hero() {
         </div>
       </div>
     </section>
-  )
+  );
 }

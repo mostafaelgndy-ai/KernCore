@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 
@@ -15,30 +15,36 @@ const PARTNERS = [
 
 export default function TrustedBy() {
   const { t, dir } = useLanguage()
-  const trackRef = useRef<HTMLDivElement>(null)
-  const [pos, setPos] = useState(0)
 
-  const step = () => (trackRef.current?.offsetWidth ?? 0) / 4
+  const trackRef = useRef<HTMLDivElement>(null)
+
+  // Duplicate logos once for seamless looping
+  const logos = [...PARTNERS, ...PARTNERS]
+
+  const scroll = (direction: number) => {
+    const track = trackRef.current
+    if (!track) return
+
+    const amount = 220
+
+    track.scrollBy({
+      left: direction * amount,
+      behavior: 'smooth',
+    })
+
+    const half = track.scrollWidth / 2
+
+    requestAnimationFrame(() => {
+      if (track.scrollLeft >= half) {
+        track.scrollLeft -= half
+      } else if (track.scrollLeft <= 0) {
+        track.scrollLeft += half
+      }
+    })
+  }
 
   const PrevIcon = dir === 'rtl' ? ChevronRight : ChevronLeft
   const NextIcon = dir === 'rtl' ? ChevronLeft : ChevronRight
-
-  const prev = () =>
-    setPos((p) => {
-      const s = step()
-      return s ? p + s : p
-    })
-  const next = () =>
-    setPos((p) => {
-      const s = step()
-      return s ? p - s : p
-    })
-
-  // Auto-scroll
-  useEffect(() => {
-    const id = setInterval(() => next(), 3500)
-    return () => clearInterval(id)
-  }, [])
 
   return (
     <section className="py-12 md:py-16 bg-gray-50 border-y border-gray-100">
@@ -47,39 +53,42 @@ export default function TrustedBy() {
           {t.trustedTitle}
         </h3>
 
-        <div className="relative overflow-hidden">
+        <div className="overflow-hidden">
           <div
             ref={trackRef}
-            className="logo-track transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(${pos}px)` }}
+            className={`logo-track ${
+              dir === 'rtl' ? 'animate-marquee-rtl' : 'animate-marquee'
+            }`}
           >
-            {PARTNERS.map((name, i) => (
+            {logos.map((name, i) => (
               <div
                 key={i}
-                className="shrink-0 h-16 flex items-center justify-center grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all"
+                className="logo-item grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all"
               >
-                <span className="text-2xl font-bold text-gray-400 whitespace-nowrap">{name}</span>
+                <span className="text-2xl font-bold text-gray-400 whitespace-nowrap">
+                  {name}
+                </span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="flex justify-center gap-2 mt-6">
+            {/* No Need For the Two Buttons At all */}
+        {/* <div className="flex justify-center gap-2 mt-6">
           <button
-            onClick={prev}
+            onClick={() => scroll(dir === 'rtl' ? -1 : 1)}
             className="w-9 h-9 rounded-full border border-gray-300 text-gray-500 flex items-center justify-center hover:bg-navy hover:text-white hover:border-navy transition-colors"
-            aria-label="Previous"
           >
             <PrevIcon size={16} />
           </button>
+
           <button
-            onClick={next}
+            onClick={() => scroll(dir === 'rtl' ? 1 : -1)}
             className="w-9 h-9 rounded-full border border-gray-300 text-gray-500 flex items-center justify-center hover:bg-navy hover:text-white hover:border-navy transition-colors"
-            aria-label="Next"
           >
             <NextIcon size={16} />
           </button>
-        </div>
+        </div> */}
       </div>
     </section>
   )

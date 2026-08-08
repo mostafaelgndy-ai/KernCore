@@ -14,7 +14,7 @@
  * @returns Array of public URL paths (e.g. `/hero/banking.webp`) sorted
  *          alphabetically.
  */
-export function getHeroImagePaths(): unknown[] {
+export function getHeroImagePaths(): string[] {
   const modules = import.meta.glob("../assets/hero/*.webp", {
     eager: true,
     import: "default",
@@ -24,5 +24,6 @@ export function getHeroImagePaths(): unknown[] {
   console.log("keys:", Object.keys(modules));
   
   Object.values(modules).forEach(v => console.log(v));
+  // @ts-ignore
   return Object.values(modules).sort();
 }

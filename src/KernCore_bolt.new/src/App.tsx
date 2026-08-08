@@ -7,6 +7,7 @@ import Offerings from './components/Offerings'
 import CTASection from './components/CTASection'
 import SuccessStories from './components/SuccessStories'
 import Footer from './components/Footer'
+import Solutions from './components/Solutions'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Offerings />
         <CTASection />
         <SuccessStories />
+        <Solutions />
       </main>
       <Footer />
     </LanguageProvider>

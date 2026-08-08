@@ -13,7 +13,7 @@
 
   /* RTL support */
   [dir="rtl"] {
-    font-family: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-family: "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
   }
 }
 
@@ -82,8 +82,14 @@
 
 /* Scroll-triggered count-up placeholder */
 @keyframes countUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .stat-animate {
@@ -93,8 +99,63 @@
 /* Logo grayscale carousel */
 .logo-track {
   display: flex;
-  gap: 3rem;
   align-items: center;
+  gap: 3rem;
+  width: max-content;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  scroll-behavior: smooth;
+}
+
+.logo-track::-webkit-scrollbar {
+  display: none;
+}
+
+.logo-item {
+  flex: 0 0 220px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 64px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 1.5rem));
+  }
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(calc(-50% - 1.5rem));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 28s linear infinite;
+}
+
+.logo-track:hover {
+  animation-play-state: paused;
 }
 
 /* Hero gradient */
@@ -104,14 +165,16 @@
 
 /* Sticky nav shadow */
 .nav-scrolled {
-  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
 }
 
 /* Card hover lift */
 .card-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
 }
